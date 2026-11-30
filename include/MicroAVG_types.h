@@ -29,7 +29,6 @@ typedef enum
     MICROAVG_OK = 0,
     MICROAVG_ERR,
     MICROAVG_DIVZERO_ERR,
-    MICROAVG_MEM_ERR,
 } MicroAVG_Status_t;
 
 /* ================= Value Type Definition ================= */

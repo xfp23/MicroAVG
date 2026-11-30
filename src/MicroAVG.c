@@ -4,7 +4,7 @@
 #if MICROAVG_USE_MEM
 MicroAVG_Status_t MicroAVG_Init(MicroAVG_Handle_t *handle, MicroAVG_Conf_t *conf)
 {
-    if (handle != NULL || conf == NULL)
+    if (handle == NULL || conf == NULL || *handle != NULL)
     {
         return MICROAVG_ERR;
     }
@@ -15,17 +15,12 @@ MicroAVG_Status_t MicroAVG_Init(MicroAVG_Handle_t *handle, MicroAVG_Conf_t *conf
 
     if ((*handle) == NULL)
     {
-        // MicroMem_Free(1, sizeof(MicroAVG_Obj_t));
-        return MICROAVG_MEM_ERR;
+        return MICROAVG_ERR;
     }
 
     if ((*handle)->buffer == NULL)
     {
-        // MicroMem_Free(conf->depth, sizeof(MicroAVG_Value_t));
-        // MicroMem_Free(1, sizeof(MicroAVG_Obj_t));
-        (*handle) = NULL;
-
-        return MICROAVG_MEM_ERR;
+        return MICROAVG_ERR;
     }
 
     (*handle)->conf = *conf;

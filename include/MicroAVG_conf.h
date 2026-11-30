@@ -21,7 +21,7 @@ extern "C"
 
 /* ================= Version ================= */
 
-#define MICROAVG_VERSION            "1.0.1"
+#define MICROAVG_VERSION            "0.0.1"
 
 #define MICROAVG_USE_MEM 1u
 
@@ -39,12 +39,14 @@ extern "C"
  */
 #define MICROAVG_VALUE_T uint32_t
 
+#if !MICROAVG_USE_MEM
 /* ================= Window Configuration ================= */
 /*
  * Sliding window depth (sample count)
  * Large value will increase RAM usage.
  */
 #define MICROAVG_DEPTH              (80u)
+#endif
 
 /* ================= Feature Switch ================= */
 /*
